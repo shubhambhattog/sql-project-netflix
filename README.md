@@ -1,9 +1,9 @@
 # Netflix Movies and TV Shows Data Analysis using SQL
 
-![](https://github.com/najirh/netflix_sql_project/blob/main/logo.png)
+![Netflix](logo.png)
 
 ## Overview
-This project involves a comprehensive analysis of Netflix's movies and TV shows data using SQL. The goal is to extract valuable insights and answer various business questions based on the dataset. The following README provides a detailed account of the project's objectives, business problems, solutions, findings, and conclusions.
+This project is a comprehensive analysis of Netflix's movies and TV shows catalog using SQL. The goal is to extract valuable, business-relevant insights from the raw catalog data by solving **15 real-world business problems** — from content-mix and rating distributions to geographic trends, talent analysis, and content-safety categorization. This README documents the project's objectives, dataset, schema, each business problem with its SQL solution, and the resulting findings.
 
 ## Objectives
 
@@ -12,11 +12,38 @@ This project involves a comprehensive analysis of Netflix's movies and TV shows 
 - List and analyze content based on release years, countries, and durations.
 - Explore and categorize content based on specific criteria and keywords.
 
+## Tools & Technologies
+
+- **PostgreSQL** — the queries use Postgres-specific functions such as `UNNEST`, `STRING_TO_ARRAY`, `SPLIT_PART`, `TO_DATE`, and `ILIKE`.
+- **SQL** — window functions (`RANK() OVER`), CTEs, aggregations, string/date parsing, and conditional (`CASE`) logic.
+
 ## Dataset
 
-The data for this project is sourced from the Kaggle dataset:
+The data for this project is sourced from Kaggle:
 
-- **Dataset Link:** [Movies Dataset](https://www.kaggle.com/datasets/shivamb/netflix-shows?resource=download)
+- **Dataset Link:** [Netflix Movies and TV Shows](https://www.kaggle.com/datasets/shivamb/netflix-shows?resource=download)
+- **Local copy:** [`netflix_titles.csv`](netflix_titles.csv)
+
+The dataset contains one row per title with attributes such as type, title, director, cast, country, date added, release year, rating, duration, genre (`listed_in`), and description.
+
+## Project Structure
+
+```
+netflix_sql_project-main/
+├── README.md                          # Project documentation (this file)
+├── logo.png                           # Netflix logo
+├── netflix_titles.csv                 # Source dataset
+├── Schemas.sql                        # Table definition (DDL)
+├── Business Problems Netflix.sql      # The 15 business problems (statements)
+└── Solutions of business problems.sql # SQL solutions to the 15 problems
+```
+
+## How to Run
+
+1. Install and start **PostgreSQL** (e.g., via [pgAdmin](https://www.pgadmin.org/) or `psql`).
+2. Create the table by running [`Schemas.sql`](Schemas.sql).
+3. Import `netflix_titles.csv` into the `netflix` table (e.g., using the pgAdmin import tool or a `COPY` command).
+4. Run the queries in [`Solutions of business problems.sql`](Solutions%20of%20business%20problems.sql) — or copy the queries below into your SQL client.
 
 ## Schema
 
@@ -117,7 +144,8 @@ SELECT
     *
 FROM netflix
 WHERE type = 'Movie'
-ORDER BY SPLIT_PART(duration, ' ', 1)::INT DESC;
+ORDER BY SPLIT_PART(duration, ' ', 1)::INT DESC
+LIMIT 1;
 ```
 
 **Objective:** Find the movie with the longest duration.
@@ -196,7 +224,7 @@ LIMIT 5;
 ```sql
 SELECT * 
 FROM netflix
-WHERE listed_in LIKE '%Documentaries';
+WHERE listed_in LIKE '%Documentaries%';
 ```
 
 **Objective:** Retrieve all movies classified as documentaries.
@@ -264,4 +292,10 @@ GROUP BY category;
 - **Content Categorization:** Categorizing content based on specific keywords helps in understanding the nature of content available on Netflix.
 
 This analysis provides a comprehensive view of Netflix's content and can help inform content strategy and decision-making.
+
+## Author
+
+**Shubham Bhatt**
+
+- GitHub: [@shubhambhattog](https://github.com/shubhambhattog)
 

@@ -64,6 +64,7 @@ SELECT
 FROM netflix
 WHERE type = 'Movie'
 ORDER BY SPLIT_PART(duration, ' ', 1)::INT DESC
+LIMIT 1
 
 
 -- 6. Find content added in the last 5 years
@@ -132,7 +133,7 @@ LIMIT 5
 
 -- 11. List all movies that are documentaries
 SELECT * FROM netflix
-WHERE listed_in LIKE '%Documentaries'
+WHERE listed_in LIKE '%Documentaries%'
 
 
 
